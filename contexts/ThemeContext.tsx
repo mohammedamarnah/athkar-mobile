@@ -14,7 +14,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemColorScheme = useRNColorScheme();
   const [colorScheme, setColorSchemeState] = useState<ColorScheme>(
-    (systemColorScheme as ColorScheme) || 'light'
+    // (systemColorScheme as ColorScheme) || 'light'
+    'light'
   );
 
   const colors = Colors[colorScheme];
