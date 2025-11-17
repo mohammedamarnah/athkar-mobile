@@ -21,7 +21,7 @@ export const baseColors = {
 
 export const Colors = {
   light: {
-    background: baseColors[50],
+    background: "#FFFAF0",
     surface: '#ffffff',
     text: baseColors[900],
     textSecondary: baseColors[700],
@@ -29,7 +29,7 @@ export const Colors = {
     primary: baseColors[500],
   },
   dark: {
-    background: baseColors.d700,
+    background: "#171F23",
     surface: baseColors.d400,
     text: baseColors[100],
     textSecondary: baseColors[300],

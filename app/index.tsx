@@ -1,50 +1,19 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, YStack } from "tamagui";
 import { ThemeSwitch } from "../components/ThemeSwitch";
-import { useTheme } from "../contexts/ThemeContext";
 
 export default function Index() {
-  const { colors } = useTheme();
-
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-      ]}
+    <YStack
+      flex={1}
+      justifyContent="center"
+      alignItems="center"
+      padding="$5"
+      backgroundColor="$background"
     >
-      <View style={styles.content}>
-        <Text style={[styles.title, { color: colors.text }]}>
-          Theme Switcher
-        </Text>
-        <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Toggle between light and dark mode
-        </Text>
-        <ThemeSwitch />
-      </View>
-    </View>
+      <Text fontSize="$8" fontWeight="bold" marginBottom="$2" color="red" fontFamily="Cairo">
+        أذكار <Text color="$color" fontFamily="Cairo"> الصباح </Text>
+      </Text>
+      <ThemeSwitch />
+    </YStack>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-  },
-  content: {
-    width: "100%",
-    maxWidth: 400,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    marginBottom: 8,
-    textAlign: "center",
-  },
-  subtitle: {
-    fontSize: 16,
-    marginBottom: 24,
-    textAlign: "center",
-  },
-});

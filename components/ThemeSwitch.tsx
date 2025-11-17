@@ -1,38 +1,32 @@
 import React from 'react';
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { Switch, Text, XStack } from 'tamagui';
 import { useTheme } from '../contexts/ThemeContext';
 
 export function ThemeSwitch() {
-  const { colorScheme, toggleTheme, colors } = useTheme();
+  const { colorScheme, toggleTheme } = useTheme();
   const isDark = colorScheme === 'dark';
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.surface }]}>
-      <Text style={[styles.label, { color: colors.text }]}>
+    <XStack
+      alignItems="center"
+      justifyContent="space-between"
+      padding="$4"
+      borderRadius="$4"
+      marginVertical="$2"
+      backgroundColor="$background"
+      gap="$3"
+    >
+      <Text fontSize="$5" fontWeight="500" color="$color">
         {isDark ? 'Dark Mode' : 'Light Mode'}
       </Text>
       <Switch
-        value={isDark}
-        onValueChange={toggleTheme}
-        trackColor={{ false: colors.border, true: colors.primary }}
-        thumbColor={colors.surface}
-      />
-    </View>
+        checked={isDark}
+        onCheckedChange={toggleTheme}
+        size="$4"
+      >
+        <Switch.Thumb animation="bouncy" />
+      </Switch>
+    </XStack>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 16,
-    borderRadius: 8,
-    marginVertical: 8,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
-});
 
